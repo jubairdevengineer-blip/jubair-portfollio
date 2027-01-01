@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jubair Ahmad — Frontend Developer</title>
+
+  <!-- Refined Luxury Typography: Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — STRICT 5-COLOR LUXURY PALETTE
+       1. #291C0E — Deep Espresso (Primary dark surface)
+       2. #6E473B — Warm Mahogany (Secondary accent, borders, buttons)
+       3. #A78D78 — Muted Taupe (Metadata, subtle accents, active states)
+       4. #BEB5A9 — Soft Stone (Secondary text, delicate dividers)
+       5. #E1D4C2 — Warm Champagne Cream (Primary text, luxury highlights)
+       ===================================================================== */
+    :root {
+      --espresso: #291C0E;
+      --mahogany: #6E473B;
+      --taupe: #A78D78;
+      --stone: #BEB5A9;
+      --cream: #E1D4C2;
+
+      /* Subtle translucent variations strictly derived from the 5 colors */
+      --espresso-95: rgba(41, 28, 14, 0.95);
+      --espresso-85: rgba(41, 28, 14, 0.85);
+      --espresso-60: rgba(41, 28, 14, 0.60);
+      --mahogany-25: rgba(110, 71, 59, 0.25);
+      --mahogany-40: rgba(110, 71, 59, 0.40);
+      --taupe-20: rgba(167, 141, 120, 0.20);
+      --taupe-35: rgba(167, 141, 120, 0.35);
+      --stone-15: rgba(190, 181, 169, 0.15);
+      --cream-08: rgba(225, 212, 194, 0.08);
+      --cream-12: rgba(225, 212, 194, 0.12);
+
+      /* Unified smooth transition curve for hover-in and hover-out */
+      --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--espresso);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .luxury-canvas {
+      background-color: var(--espresso);
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(110, 71, 59, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(110, 71, 59, 0.14) 0%, transparent 42%);
+    }
+
+    .smooth-transition {
+      transition: all 0.45s var(--ease-luxury);
+    }
+
+    ::selection {
+      background-color: var(--mahogany);
+      color: var(--cream);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--espresso);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--mahogany);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--taupe);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background-color: rgba(41, 28, 14, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--stone-15);
+      transition: all 0.45s var(--ease-luxury);
+    }
+    .navbar.scrolled {
+      background-color: rgba(41, 28, 14, 0.92);
+      border-bottom-color: var(--taupe-35);
+      box-shadow: 0 12px 32px rgba(41, 28, 14, 0.5);
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--stone);
+      transition: color 0.4s var(--ease-luxury);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--cream);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.45s var(--ease-luxury);
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--cream);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      background-color: var(--mahogany);
+      color: var(--cream);
+      border: 1px solid var(--mahogany);
+      transition: all 0.45s var(--ease-luxury);
+    }
+    .btn-primary:hover {
+      background-color: var(--cream);
+      color: var(--espresso);
+      border-color: var(--cream);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(41, 28, 14, 0.45);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      background-color: transparent;
+      color: var(--cream);
+      border: 1px solid var(--taupe-35);
+      transition: all 0.45s var(--ease-luxury);
+    }
+    .btn-outline:hover {
+      background-color: var(--cream-08);
+      border-color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* HERO PORTRAIT FRAME */
+    .hero-frame {
+      position: relative;
+      border: 1px solid var(--taupe-35);
+      background-color: var(--mahogany-25);
+      transition: all 0.55s var(--ease-luxury);
+    }
+    .hero-frame::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid var(--cream-12);
+      pointer-events: none;
+      z-index: 2;
+      transition: all 0.55s var(--ease-luxury);
+    }
+    .hero-frame:hover {
+      border-color: var(--cream);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px rgba(41, 28, 14, 0.6);
+    }
+    .hero-frame:hover::before {
+      inset: 8px;
+      border-color: var(--taupe-35);
+    }
+    .hero-frame img {
+      transition: transform 0.7s var(--ease-luxury), filter 0.7s var(--ease-luxury);
+      filter: contrast(1.03) saturate(0.92);
+    }
+    .hero-frame:hover img {
+      transform: scale(1.035);
+      filter: contrast(1.06) saturate(1);
+    }
+
+    /* CARDS */
+    .luxury-card {
+      background-color: rgba(110, 71, 59, 0.12);
+      border: 1px solid var(--stone-15);
+      transition: all 0.45s var(--ease-luxury);
+    }
+    .luxury-card:hover {
+      background-color: rgba(110, 71, 59, 0.24);
+      border-color: var(--taupe);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(41, 28, 14, 0.45);
+    }
+
+    .project-preview {
+      background-color: rgba(41, 28, 14, 0.65);
+      border-bottom: 1px solid var(--stone-15);
+      overflow: hidden;
+      transition: all 0.5s var(--ease-luxury);
+    }
+    .luxury-card:hover .project-preview {
+      border-bottom-color: var(--taupe-35);
+    }
+    .project-preview .preview-visual {
+      transition: transform 0.65s var(--ease-luxury);
+    }
+    .luxury-card:hover .project-preview .preview-visual {
+      transform: scale(1.04);
+    }
+
+    .skill-icon-box {
+      border: 1px solid var(--taupe-35);
+      color: var(--cream);
+      background-color: rgba(41, 28, 14, 0.5);
+      transition: all 0.45s var(--ease-luxury);
+    }
+    .luxury-card:hover .skill-icon-box {
+      background-color: var(--mahogany);
+      border-color: var(--cream);
+      transform: scale(1.06);
+    }
+
+    .project-link {
+      color: var(--stone);
+      transition: all 0.35s var(--ease-luxury);
+    }
+    .project-link:hover {
+      color: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    /* FORM INPUTS */
+    .luxury-input {
+      background-color: rgba(41, 28, 14, 0.55);
+      border: 1px solid var(--stone-15);
+      color: var(--cream);
+      transition: all 0.4s var(--ease-luxury);
+    }
+    .luxury-input::placeholder {
+      color: rgba(190, 181, 169, 0.55);
+    }
+    .luxury-input:hover {
+      border-color: var(--taupe-35);
+    }
+    .luxury-input:focus {
+      outline: none;
+      border-color: var(--cream);
+      background-color: rgba(110, 71, 59, 0.16);
+    }
+
+    /* FOOTER SOCIAL ICONS — Authentic Brand Hover Colors */
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 1px solid var(--stone-15);
+      color: var(--stone);
+      background-color: transparent;
+      transition: all 0.4s var(--ease-luxury);
+    }
+    .social-icon svg {
+      transition: transform 0.4s var(--ease-luxury), color 0.4s var(--ease-luxury);
+    }
+    .social-icon:hover {
+      transform: translateY(-4px);
+    }
+
+    /* 1. Facebook: #1877F2 */
+    .social-facebook:hover {
+      color: #1877F2;
+      border-color: #1877F2;
+      background-color: rgba(24, 119, 242, 0.12);
+      box-shadow: 0 8px 20px rgba(24, 119, 242, 0.25);
+    }
+    /* 2. TikTok: #FE2C55 */
+    .social-tiktok:hover {
+      color: #FE2C55;
+      border-color: #FE2C55;
+      background-color: rgba(254, 44, 85, 0.12);
+      box-shadow: 0 8px 20px rgba(254, 44, 85, 0.25);
+    }
+    /* 3. Instagram: #E4405F */
+    .social-instagram:hover {
+      color: #E4405F;
+      border-color: #E4405F;
+      background-color: rgba(228, 64, 95, 0.12);
+      box-shadow: 0 8px 20px rgba(228, 64, 95, 0.25);
+    }
+    /* 4. Telegram: #26A5E4 */
+    .social-telegram:hover {
+      color: #26A5E4;
+      border-color: #26A5E4;
+      background-color: rgba(38, 165, 228, 0.12);
+      box-shadow: 0 8px 20px rgba(38, 165, 228, 0.25);
+    }
+    /* 5. GitHub: #FFFFFF */
+    .social-github:hover {
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.18);
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s var(--ease-luxury), transform 0.75s var(--ease-luxury);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile drawer */
+    #mobileMenu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.45s var(--ease-luxury), opacity 0.45s var(--ease-luxury);
+    }
+    #mobileMenu.open {
+      max-height: 360px;
+      opacity: 1;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(167, 141, 120, 0.35) 50%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="luxury-canvas min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="navbar fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between">
+      <a href="#home" class="font-serif-luxury text-2xl sm:text-3xl tracking-wide font-semibold text-[#E1D4C2] smooth-transition hover:text-[#A78D78]">
+        Jubair Ahmad<span class="text-[#A78D78]">.</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-[0.2em]">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <button
+        id="menuToggle"
+        aria-label="Toggle Menu"
+        class="md:hidden p-2 rounded-lg text-[#E1D4C2] border border-[#BEB5A9]/20 smooth-transition hover:border-[#E1D4C2]"
+      >
+        <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden border-t border-[#BEB5A9]/15 bg-[#291C0E]/95">
+      <nav class="flex flex-col px-6 py-5 gap-4 text-xs uppercase tracking-[0.2em]">
+        <a href="#home" class="mobile-nav-link text-[#E1D4C2] py-1 smooth-transition hover:text-[#A78D78]">Home</a>
+        <a href="#about" class="mobile-nav-link text-[#BEB5A9] py-1 smooth-transition hover:text-[#E1D4C2]">About</a>
+        <a href="#skills" class="mobile-nav-link text-[#BEB5A9] py-1 smooth-transition hover:text-[#E1D4C2]">Skills</a>
+        <a href="#projects" class="mobile-nav-link text-[#BEB5A9] py-1 smooth-transition hover:text-[#E1D4C2]">Projects</a>
+        <a href="#contact" class="mobile-nav-link text-[#BEB5A9] py-1 smooth-transition hover:text-[#E1D4C2]">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-screen flex items-center pt-28 pb-20 px-6 sm:px-8">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <div class="lg:col-span-7 reveal">
+          <div class="inline-flex items-center gap-3 mb-6">
+            <span class="w-8 h-[1px] bg-[#A78D78]"></span>
+            <span class="text-xs uppercase tracking-[0.28em] text-[#A78D78]">Frontend Developer</span>
+          </div>
+
+          <h1 class="font-serif-luxury text-5xl sm:text-6xl lg:text-7xl font-medium leading-[1.08] tracking-tight text-[#E1D4C2] mb-6">
+            Jubair Ahmad
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#BEB5A9] max-w-xl leading-relaxed font-light mb-10">
+            Crafting refined, responsive, and high-performance web interfaces with modern frontend technologies.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#projects" class="btn-primary rounded-lg px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium">
+              <span>View Projects</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a href="#contact" class="btn-outline rounded-lg px-7 py-3.5 text-xs uppercase tracking-[0.2em] font-medium">
+              <span>Contact</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center lg:justify-end reveal">
+          <div class="hero-frame rounded-2xl w-full max-w-[360px] aspect-[4/5] p-3">
+            <div class="w-full h-full rounded-xl overflow-hidden bg-[#291C0E] relative flex items-center justify-center">
+              <!-- Replace the URL below with your portrait photo URL -->
+              <img
+                id="heroPortrait"
+                src="assets/pfp.jpeg"
+                alt="Jubair Ahmad — Frontend Developer"
+                class="w-full h-full object-cover object-center"
+                onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='flex';"
+              />
+              <div id="portraitFallback" class="hidden absolute inset-0 flex-col items-center justify-center text-center p-8 text-[#A78D78]">
+                <svg class="w-14 h-14 mb-4 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span class="text-xs uppercase tracking-[0.22em] text-[#BEB5A9]">Jubair Ahmad</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 sm:py-28 px-6 sm:px-8">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-4 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-[#A78D78] block mb-3">01</span>
+          <h2 class="font-serif-luxury text-4xl sm:text-5xl font-medium text-[#E1D4C2]">About</h2>
+        </div>
+
+        <div class="lg:col-span-8 reveal">
+          <p class="text-base sm:text-lg text-[#BEB5A9] leading-relaxed font-light max-w-2xl mb-10">
+            I am Jubair Ahmad, a Frontend Developer focused on building clean, accessible, and responsive web applications. I turn design concepts into precise, maintainable interfaces using HTML, CSS, JavaScript, React JS, and Tailwind CSS.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-[#BEB5A9]/15">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.22em] text-[#A78D78] block mb-1.5">Role</span>
+              <span class="text-sm text-[#E1D4C2]">Frontend Developer</span>
+            </div>
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.22em] text-[#A78D78] block mb-1.5">Focus</span>
+              <span class="text-sm text-[#E1D4C2]">Responsive Web Interfaces</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-24 sm:py-28 px-6 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-14 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-[#A78D78] block mb-3">02</span>
+          <h2 class="font-serif-luxury text-4xl sm:text-5xl font-medium text-[#E1D4C2]">Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+          <!-- HTML -->
+          <div class="luxury-card rounded-xl p-6 flex flex-col items-start gap-5 reveal">
+            <div class="skill-icon-box w-12 h-12 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z" />
+                <path d="M15.5 7.5h-7l.5 4h6l-.5 4.5-2.5.8-2.5-.8-.2-1.5" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium tracking-wide text-[#E1D4C2]">HTML</h3>
+              <p class="text-xs text-[#A78D78] mt-1">Semantic Markup</p>
+            </div>
+          </div>
+
+          <!-- CSS -->
+          <div class="luxury-card rounded-xl p-6 flex flex-col items-start gap-5 reveal">
+            <div class="skill-icon-box w-12 h-12 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 3l1.5 16.5L12 21.5l6.5-2L20 3H4z" />
+                <path d="M8.5 7.5h7l-.4 4h-4.6" />
+                <path d="M15.1 11.5l-.5 4.5-2.6.8-2.6-.8-.2-1.5" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium tracking-wide text-[#E1D4C2]">CSS</h3>
+              <p class="text-xs text-[#A78D78] mt-1">Responsive Styling</p>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="luxury-card rounded-xl p-6 flex flex-col items-start gap-5 reveal">
+            <div class="skill-icon-box w-12 h-12 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M10.5 11v5a1.5 1.5 0 0 1-3 0" />
+                <path d="M16.5 11.5c0-.8-.7-1.2-1.7-1.2s-1.8.4-1.8 1.3c0 1.8 3.5 1.2 3.5 3.1 0 .9-.8 1.3-1.8 1.3s-1.7-.4-1.7-1.2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium tracking-wide text-[#E1D4C2]">JavaScript</h3>
+              <p class="text-xs text-[#A78D78] mt-1">Interactive Logic</p>
+            </div>
+          </div>
+
+          <!-- React JS -->
+          <div class="luxury-card rounded-xl p-6 flex flex-col items-start gap-5 reveal">
+            <div class="skill-icon-box w-12 h-12 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2"></circle>
+                <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
+                <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium tracking-wide text-[#E1D4C2]">React JS</h3>
+              <p class="text-xs text-[#A78D78] mt-1">Component UI</p>
+            </div>
+          </div>
+
+          <!-- Tailwind CSS -->
+          <div class="luxury-card rounded-xl p-6 flex flex-col items-start gap-5 reveal">
+            <div class="skill-icon-box w-12 h-12 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M12 7c-2.5 0-4 1.3-4.5 3.8.9-1.2 2-1.7 3.3-1.4 1.8.4 2.4 2.8 4.4 3.2 2.2.5 4-.7 4.8-3.1-.9 1.2-2 1.7-3.3 1.4C14.7 10.1 14 7.7 12 7zm-4.5 6.5c-2.5 0-4 1.3-4.5 3.8.9-1.2 2-1.7 3.3-1.4 1.8.4 2.4 2.8 4.4 3.2 2.2.5 4-.7 4.8-3.1-.9 1.2-2 1.7-3.3 1.4-1.8-.4-2.5-2.8-4.5-3.8z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm font-medium tracking-wide text-[#E1D4C2]">Tailwind CSS</h3>
+              <p class="text-xs text-[#A78D78] mt-1">Utility Systems</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- PROJECTS SECTION — Screenshot Showcase Cards -->
+    <section id="projects" class="py-24 sm:py-28 px-6 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-14 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-[#A78D78] block mb-3">03</span>
+          <h2 class="font-serif-luxury text-4xl sm:text-5xl font-medium text-[#E1D4C2]">Projects</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Project 1 -->
+          <article class="luxury-card rounded-2xl overflow-hidden flex flex-col reveal">
+            <div class="project-preview h-48 relative overflow-hidden">
+              <!-- Replace the src below with your Project 1 screenshot path or URL -->
+              <img
+                src="https://placehold.co/800x500/291C0E/E1D4C2?text=Project+01+Screenshot"
+                alt="Project One Screenshot"
+                class="preview-visual w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden absolute inset-0 items-center justify-center bg-[#6E473B]/15 text-[#A78D78] text-xs uppercase tracking-[0.2em]">
+                Screenshot 01
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-luxury text-2xl text-[#E1D4C2] mb-2">Project One</h3>
+                <p class="text-xs uppercase tracking-[0.18em] text-[#A78D78] mb-6">HTML · CSS · JavaScript</p>
+              </div>
+              <div class="flex items-center gap-5 pt-4 border-t border-[#BEB5A9]/15 text-xs uppercase tracking-[0.16em]">
+                <a href="#" class="project-link inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span>Live</span>
+                </a>
+                <a href="#" class="project-link inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="luxury-card rounded-2xl overflow-hidden flex flex-col reveal">
+            <div class="project-preview h-48 relative overflow-hidden">
+              <!-- Replace the src below with your Project 2 screenshot path or URL -->
+              <img
+                src="https://placehold.co/800x500/291C0E/E1D4C2?text=Project+02+Screenshot"
+                alt="Project Two Screenshot"
+                class="preview-visual w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden absolute inset-0 items-center justify-center bg-[#6E473B]/15 text-[#A78D78] text-xs uppercase tracking-[0.2em]">
+                Screenshot 02
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-luxury text-2xl text-[#E1D4C2] mb-2">Project Two</h3>
+                <p class="text-xs uppercase tracking-[0.18em] text-[#A78D78] mb-6">React JS · Tailwind CSS</p>
+              </div>
+              <div class="flex items-center gap-5 pt-4 border-t border-[#BEB5A9]/15 text-xs uppercase tracking-[0.16em]">
+                <a href="#" class="project-link inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span>Live</span>
+                </a>
+                <a href="#" class="project-link inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="luxury-card rounded-2xl overflow-hidden flex flex-col reveal">
+            <div class="project-preview h-48 relative overflow-hidden">
+              <!-- Replace the src below with your Project 3 screenshot path or URL -->
+              <img
+                src="https://placehold.co/800x500/291C0E/E1D4C2?text=Project+03+Screenshot"
+                alt="Project Three Screenshot"
+                class="preview-visual w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden absolute inset-0 items-center justify-center bg-[#6E473B]/15 text-[#A78D78] text-xs uppercase tracking-[0.2em]">
+                Screenshot 03
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif-luxury text-2xl text-[#E1D4C2] mb-2">Project Three</h3>
+                <p class="text-xs uppercase tracking-[0.18em] text-[#A78D78] mb-6">JavaScript · Tailwind CSS</p>
+              </div>
+              <div class="flex items-center gap-5 pt-4 border-t border-[#BEB5A9]/15 text-xs uppercase tracking-[0.16em]">
+                <a href="#" class="project-link inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span>Live</span>
+                </a>
+                <a href="#" class="project-link inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                  <span>Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 sm:py-28 px-6 sm:px-8">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 reveal">
+          <span class="text-xs uppercase tracking-[0.28em] text-[#A78D78] block mb-3">04</span>
+          <h2 class="font-serif-luxury text-4xl sm:text-5xl font-medium text-[#E1D4C2] mb-6">Contact</h2>
+          <p class="text-sm sm:text-base text-[#BEB5A9] font-light leading-relaxed max-w-sm">
+            Available for frontend development projects and collaborations.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 reveal">
+          <form id="contactForm" class="space-y-5">
+            <div>
+              <label for="name" class="block text-[11px] uppercase tracking-[0.22em] text-[#A78D78] mb-2">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="Your name"
+                class="luxury-input w-full rounded-lg px-4 py-3.5 text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-[11px] uppercase tracking-[0.22em] text-[#A78D78] mb-2">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="your@email.com"
+                class="luxury-input w-full rounded-lg px-4 py-3.5 text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="message" class="block text-[11px] uppercase tracking-[0.22em] text-[#A78D78] mb-2">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Your message"
+                class="luxury-input w-full rounded-lg px-4 py-3.5 text-sm resize-none"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button type="submit" class="btn-primary rounded-lg px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium">
+                <span>Send Message</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+              <span id="formStatus" class="text-xs text-[#A78D78] opacity-0 smooth-transition">Message received.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[#BEB5A9]/15 bg-[#291C0E]/80 py-12 px-6 sm:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <a href="#home" class="font-serif-luxury text-xl tracking-wide text-[#E1D4C2] smooth-transition hover:text-[#A78D78]">
+          Jubair Ahmad<span class="text-[#A78D78]">.</span>
+        </a>
+        <p class="text-xs text-[#A78D78] mt-1">&copy; 2027 Jubair Ahmad. All rights reserved.</p>
+      </div>
+
+      <!-- 5 Social Icons with Authentic Brand Hover Colors -->
+      <div class="flex items-center gap-3">
+        <!-- Facebook -->
+        <a href="https://web.facebook.com/profile.php?id=61594405662631" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-icon social-facebook">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+          </svg>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@jubair223334" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="social-icon social-tiktok">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/jubair404jbr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon social-instagram">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <!-- Telegram -->
+        <a href="https://t.me/jubair223344" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="social-icon social-telegram">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/jubairdevengineer-blip?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon social-github">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
+
+    // Scroll styling for navbar & active link tracking
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      let currentSection = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 160;
+        if (window.scrollY >= sectionTop) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Mobile drawer toggle
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuIconOpen.classList.toggle('hidden', isOpen);
+      menuIconClose.classList.toggle('hidden', !isOpen);
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Scroll reveal observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // Contact form feedback
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formStatus.style.opacity = '1';
+      contactForm.reset();
+      setTimeout(() => {
+        formStatus.style.opacity = '0';
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
